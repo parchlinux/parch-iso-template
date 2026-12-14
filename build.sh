@@ -1,6 +1,35 @@
 #!/usr/bin/bash
+
+usage() {
+    echo "Usage: $0 [--archive | -a] [--help | -h]"
+    echo "  -a, --archive    Split output ISO into 500MB 7z archives and generate md5sums.txt"
+    echo "  -h, --help       Show this help message"
+}
+
 main() {
     set -e
+    local do_archive=false
+
+    while [ $# -gt 0 ]; do
+        case "$1" in
+            -a|--archive)
+                do_archive=true
+                shift
+                ;;
+            -h|--help)
+                usage
+                exit 0
+                ;;
+            *)
+                echo "Unknown options: $1">&2
+                usage
+                exit 1
+                ;;
+        esac
+    done
+
+
+
     local Black DarkGray Red LightRed Green LightGreen Brown Yellow Blue LightBlue Purple Light Purple Cyan LightCyan LightGray White reset
     ## Save colors
     Black="\e[0;30m"
@@ -22,7 +51,7 @@ main() {
     reset="\e[0m"
     local reponame
     reponame=${PWD##*/}
-    
+
     echo -e "$Green### Start install packages for build $reponame ###$reset"
     echo -e "$Brown### Checking your OS ###$reset"
     if type pacman >/dev/null 2>&1;then
@@ -34,7 +63,9 @@ main() {
             echo -e "$Blue### Install complete ###$reset"
             echo -e "$Green### Start build $reponame with archiso ###$reset"
             build
-            makezip
+            if [[ "$do_archive" == true ]]; then
+                makezip
+            fi
         fi
     else
         echo -e "$Red###OS can't supported###$reset"
@@ -57,4 +88,4 @@ makezip() {
 }
 
 
-main
+main "$@"
