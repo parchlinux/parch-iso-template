@@ -37,6 +37,7 @@ gpm
 gptfdisk
 grml-zsh-config
 grub
+refind
 hdparm
 hyperv
 intel-ucode
@@ -138,7 +139,13 @@ gvfs-mtp
 networkmanager
 android-file-transfer
 
-#Desktop
+#ParchLinux Apps
+pastor
+parch-wallpapers
+parch-kernel-manager
+mirrorman
+gamehub
+
 
 #systemutils
 btop
@@ -153,3 +160,8 @@ parch-emoji-ios
 vazirmatn-fonts
 parch-branding
 parch-pacman
+parch-plymouth-waves
+parch-grub
+parch-grub-theme
+parch-pacman-next
+parch-refind
